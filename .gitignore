@@ -1,0 +1,12 @@
+# Node / React
+railsafe-ui/node_modules/
+railsafe-ui/dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
