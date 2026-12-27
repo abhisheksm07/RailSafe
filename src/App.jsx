@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Compass,
   Cpu,
+  Database,
   Download,
   Layers,
   ScanLine,
@@ -76,7 +77,7 @@ export default function App() {
 
   // Left Sliding Model Info Drawer state
   const [modelDrawerOpen, setModelDrawerOpen] = useState(false);
-  const [modelTab, setModelTab] = useState('accuracy'); // accuracy | stage1 | stage2
+  const [modelTab, setModelTab] = useState('accuracy'); // accuracy | stage1 | stage2 | dataset
 
   // Scanner state (Upgrade #1)
   const inputRef = useRef(null);
@@ -424,7 +425,7 @@ export default function App() {
           <div>
             <h2 style={{ fontSize: '1.05rem', margin: 0, color: '#0f172a' }}>RailSafe AI Pipeline</h2>
             <p style={{ fontSize: '0.76rem', margin: '2px 0 0', color: '#64748b' }}>
-              Two-Stage Model, Classes &amp; Accuracy Guide
+              Two-Stage Model, Classes, Accuracy &amp; Dataset Guide
             </p>
           </div>
           <button
@@ -443,20 +444,22 @@ export default function App() {
             padding: '12px 16px',
             borderBottom: '1px solid #e2e8f0',
             display: 'flex',
-            gap: 8,
+            flexWrap: 'wrap',
+            gap: 6,
             background: '#ffffff',
           }}
         >
           {[
-            { id: 'accuracy', label: 'Accuracy Guide', icon: BookOpen },
+            { id: 'accuracy', label: 'Accuracy', icon: BookOpen },
             { id: 'stage1', label: 'Stage 1 (15)', icon: Layers },
             { id: 'stage2', label: 'Stage 2 (7)', icon: Cpu },
+            { id: 'dataset', label: 'Dataset', icon: Database },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               onClick={() => setModelTab(id)}
               style={{
-                flex: 1,
+                flex: '1 1 46%',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -697,6 +700,178 @@ export default function App() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+            </>
+          )}
+
+          {modelTab === 'dataset' && (
+            <>
+              <div>
+                <h3 style={{ margin: 0, fontSize: '0.94rem', color: '#0f172a' }}>
+                  Multi-class Defects in Railway Tracks
+                </h3>
+                <p style={{ margin: '4px 0 0', fontSize: '0.76rem', color: '#64748b' }}>
+                  Mendeley Data V2 · DOI: <code className="mono">10.17632/88sh5y3tmj.2</code> · CC BY 4.0
+                </p>
+                <p style={{ margin: '6px 0 0', fontSize: '0.76rem' }}>
+                  <a
+                    href="https://data.mendeley.com/datasets/88sh5y3tmj/2"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ color: '#0d9488', fontWeight: 700, textDecoration: 'none' }}
+                  >
+                    data.mendeley.com/datasets/88sh5y3tmj/2 ↗
+                  </a>
+                </p>
+              </div>
+
+              {/* Key Dataset Numbers */}
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                <div
+                  style={{
+                    border: '1px solid #e2e8f0',
+                    background: '#f8fafc',
+                    borderRadius: 12,
+                    padding: '10px 12px',
+                  }}
+                >
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b' }}>
+                    Total Images
+                  </div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0f172a' }}>7,585</div>
+                  <div style={{ fontSize: '0.7rem', color: '#64748b' }}>YOLOv8 annotated (458 MB)</div>
+                </div>
+                <div
+                  style={{
+                    border: '1px solid #e2e8f0',
+                    background: '#f8fafc',
+                    borderRadius: 12,
+                    padding: '10px 12px',
+                  }}
+                >
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#64748b' }}>
+                    Original Categories
+                  </div>
+                  <div style={{ fontSize: '1.35rem', fontWeight: 800, color: '#0d9488' }}>10</div>
+                  <div style={{ fontSize: '0.7rem', color: '#64748b' }}>North Western Railways, India</div>
+                </div>
+              </div>
+
+              {/* 10 Defect Categories */}
+              <div
+                style={{
+                  padding: '12px 14px',
+                  borderRadius: 12,
+                  border: '1px solid #e2e8f0',
+                  background: '#f8fafc',
+                }}
+              >
+                <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: 6 }}>
+                  10 Original Defect Categories
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {[
+                    'Broken rail (138)',
+                    'Corrosion',
+                    'Cracks (4,855)',
+                    'Flakings (4,737)',
+                    'Joints (396)',
+                    'Missing fasteners (510)',
+                    'Shelling',
+                    'Spalling (4,945)',
+                    'Squats (3,654)',
+                    'Wheel-burn (4,041)',
+                  ].map((cat) => (
+                    <span
+                      key={cat}
+                      className="mono"
+                      style={{
+                        fontSize: '0.67rem',
+                        padding: '3px 8px',
+                        borderRadius: 999,
+                        background: '#ffffff',
+                        border: '1px solid #cbd5e1',
+                        color: '#334155',
+                      }}
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+                <p style={{ margin: '8px 0 0', fontSize: '0.72rem', color: '#64748b' }}>
+                  Spatial overlap between multiple defects appears in <b>18.3%</b> of images, each labeled
+                  with its own YOLOv8 bounding box.
+                </p>
+              </div>
+
+              {/* Split Summary */}
+              <div
+                style={{
+                  padding: '10px 12px',
+                  borderRadius: 12,
+                  border: '1px solid #e2e8f0',
+                  background: '#ffffff',
+                  fontSize: '0.76rem',
+                  color: '#475569',
+                }}
+              >
+                <b style={{ color: '#0f172a' }}>Train / Val / Test Splits:</b> Video-level disjoint
+                partitioning with <b>&lt; 3%</b> class variance across splits to prevent data leakage.
+                Published <b>16 Sep 2026</b> by <b>Ravikant Mordia</b> &amp; <b>Arvind Kumar Verma</b>{' '}
+                (related study in <i>High-speed Railway</i>, 2026).
+              </div>
+
+              {/* Cleaning for Stage 1 & Stage 2 */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                <div
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: 12,
+                    border: '1px solid #e2e8f0',
+                    background: '#f8fafc',
+                  }}
+                >
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: 4 }}>
+                    1. Cleaning for Stage 1 (Box Proposer)
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: '0.77rem', color: '#475569' }}>
+                    <li style={{ marginBottom: 3 }}>
+                      Verified image–label pairs and removed corrupt or out-of-bounds YOLO boxes.
+                    </li>
+                    <li style={{ marginBottom: 3 }}>
+                      Kept full-frame top-down &amp; side-profile images with real rust, dust, and glare.
+                    </li>
+                    <li>
+                      Trained <code className="mono">best_15class_imbalanced.pt</code> across{' '}
+                      <b>5 families × 3 severity tiers (15 classes)</b> (~45% mAP50).
+                    </li>
+                  </ul>
+                </div>
+
+                <div
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: 12,
+                    border: '1px solid #e2e8f0',
+                    background: '#f8fafc',
+                  }}
+                >
+                  <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: 4 }}>
+                    2. Cleaning for Stage 2 (Crop Classifier)
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: 16, fontSize: '0.77rem', color: '#475569' }}>
+                    <li style={{ marginBottom: 3 }}>
+                      Cropped labeled bounding boxes with <b>8% padding</b> for surrounding edge context.
+                    </li>
+                    <li style={{ marginBottom: 3 }}>
+                      Removed blurry/tiny crops and mapped labels into <b>7 clean defect classes</b>.
+                    </li>
+                    <li>
+                      Trained <b>YOLO26m-cls</b> (<code className="mono">rail_7class_cls.pt</code>) →{' '}
+                      <b>86.6% Top-1 / 99.8% Top-5</b> test accuracy (<b>0.06%</b> val–test gap).
+                    </li>
+                  </ul>
+                </div>
               </div>
             </>
           )}
