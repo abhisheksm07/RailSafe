@@ -27,6 +27,3 @@ dist-ssr
 __pycache__/
 *.pyc
 .venv/
-
-# Model weights (remove this line only if using Git LFS or files are under 100 MB)
-models/*.pt
